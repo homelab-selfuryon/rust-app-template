@@ -35,11 +35,15 @@ After "Use this template" the Cargo files and the code are yours; there is no te
   images pinned by digest), `deploy/deploy.cue`, `rust-toolchain.toml`, `deny.toml` (cargo-deny),
   release-please config, CODEOWNERS, `.github/renovate.json`.
 
-Environment variables the platform sets (see platform-kit's README): `PORT`, `APP_ENV`,
-`APP_VERSION`, and when `network.allowFrom` is not empty `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`.
-Your own: `LOG_LEVEL` (or `RUST_LOG`), `SHUTDOWN_DELAY_SECS`, `REQUEST_TIMEOUT_SECS`. Auth needs
-`network.kubeAPI: true`, which mounts `/var/run/secrets/kube-api/{token,ca.crt}`
-(`AUTH_KUBE_TOKEN_FILE`, `AUTH_KUBE_CA_FILE`, `AUTH_KUBE_API_URL`, `AUTH_ISSUER` override the defaults).
+Environment variables:
+
+- set by the platform (see platform-kit's README): `PORT`, `APP_ENV`, `APP_VERSION`; with a
+  non-empty `network.allowFrom` also `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`;
+- your own: `LOG_LEVEL` (or `RUST_LOG`), `SHUTDOWN_DELAY_SECS`, `REQUEST_TIMEOUT_SECS`.
+
+Auth needs `network.kubeAPI: true`, which mounts `/var/run/secrets/kube-api/{token,ca.crt}`;
+`AUTH_KUBE_TOKEN_FILE`, `AUTH_KUBE_CA_FILE`, `AUTH_KUBE_API_URL` and `AUTH_ISSUER` change the
+defaults.
 
 ## Onboarding a new app
 
@@ -54,12 +58,14 @@ Members cannot create repositories; an app starts as a PR to the platform:
    [`catalog`](https://github.com/homelab-selfuryon/catalog) repository (a new team is a new file
    there). Its `catalog.json` reaches `platform-terraform`, `platform-components`
    and `gitops` as one PR each, opened by the catalog's CI.
-2. **Owner merges and applies `platform-terraform`** first: `github/` (the repository is created from
-   this template, with the custom properties `owner-team` and `kind=app`, team access, the Environments
-   `staging` and `prod`, rulesets) and `openbao/` (roles and policies `<team>-<env>-<app>`). Then the
-   `platform-components` PR (namespaces, quotas) and the `gitops` PR (`{}` version files, the team's
-   `prod.json` line in CODEOWNERS; gitops-verify checks the team against the repository's
-   `owner-team` property).
+2. **The owner merges the consumer PRs in order**:
+   - `platform-terraform` first, then `tofu apply`. `github/` creates the repository from this
+     template, with the custom properties `owner-team` and `kind=app`, team access, the
+     Environments `staging` and `prod`, and rulesets; `openbao/` adds the roles and policies
+     `<team>-<env>-<app>`.
+   - `platform-components`: namespaces and quotas.
+   - `gitops`: `{}` version files and the team's `prod.json` line in CODEOWNERS; gitops-verify
+     checks the team against the repository's `owner-team` property.
 3. **First PR in the new repository** renames the template (see "After Use this template" below: Cargo
    package, `Containerfile` `ARG BIN`, `deploy/deploy.cue` `name` and `team`, `CODEOWNERS`, the octo-sts
    `subject`). Merge it to `main`.
@@ -94,10 +100,11 @@ docker buildx build -f Containerfile .   # the image (podman build -f Containerf
 devenv shell -- cue vet ./deploy        # schema check; `cue export ./deploy -e name --out text`
 ```
 
-`cargo deny check` includes advisories and needs the network. The Containerfile build stage
-(`FROM rust:<version>-slim-bookworm`) must name the Rust version of `rust-toolchain.toml`; Renovate
-bumps both in one PR and `devenv test` checks it. `devenv.lock` pins the dev tools; `update.yaml` refreshes it every
-week with a PR (Renovate has no devenv manager).
+- `cargo deny check` includes advisories and needs the network.
+- The Containerfile build stage (`FROM rust:<version>-slim-bookworm`) must name the Rust version of
+  `rust-toolchain.toml`: Renovate bumps both in one PR, and `devenv test` checks it.
+- `devenv.lock` pins the dev tools; `update.yaml` refreshes it every week with a PR (Renovate has
+  no devenv manager).
 
 Render a manifest set locally: write `deploy/context_gen.cue` (git-ignored)
 
