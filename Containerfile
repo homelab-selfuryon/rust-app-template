@@ -5,7 +5,7 @@
 # The Rust version of the build stage must equal `channel` in rust-toolchain.toml (`devenv test`
 # checks it).
 
-FROM rust:1.100.0-slim-bookworm@sha256:7c7d4eb4d05b7781187a327809466cfddf29753f6defdc3d19a0e291951b7a37 AS build
+FROM rust:1.100.0-slim-bookworm@sha256:bb875b0f8ce726053e259034848c471840e96bfe591fd52556178ae9a05e6126 AS build
 # The name of the package in Cargo.toml: change it after "Use this template".
 ARG BIN=rust-app-template
 WORKDIR /src
