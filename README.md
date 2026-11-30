@@ -12,6 +12,11 @@ that must evolve comes as a pinned, Renovate-bumped dependency, not as code you 
 
 After "Use this template" the Cargo files and the code are yours; there is no template sync.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/paved-road-dark.png">
+  <img alt="An app repository is created from rust-app-template and gets platform-kit, github-workflows and the .github Renovate preset as versioned dependencies; platform-terraform configures the repository, its environments and OpenBao roles." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/paved-road-light.png">
+</picture>
+
 ## What is in it
 
 - **axum 0.8 + tokio**, JSON logs (`tracing`), `/healthz` (liveness) and `/readyz` (readiness, fails while
@@ -39,6 +44,11 @@ Your own: `LOG_LEVEL` (or `RUST_LOG`), `SHUTDOWN_DELAY_SECS`, `REQUEST_TIMEOUT_S
 ## Onboarding a new app
 
 Members cannot create repositories; an app starts as a PR to the platform:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/onboarding-dark.png">
+  <img alt="A PR to catalog adds the app; catalog sync opens a PR in each consumer; they merge in order: platform-terraform, platform-components, gitops; then the team's first PR renames the template and the first tag starts the normal release flow." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/onboarding-light.png">
+</picture>
 
 1. **Catalog PR**: add the app to `teams/<team>.cue` in the
    [`catalog`](https://github.com/homelab-selfuryon/catalog) repository (a new team is a new file
@@ -74,7 +84,7 @@ Members cannot create repositories; an app starts as a PR to the platform:
 Tools come from devenv (no Nix flakes); `devenv test` is what CI runs.
 
 ```sh
-devenv shell           # rust toolchain from rust-toolchain.toml, cue (0.18 pre-release), cargo-deny, treefmt, git hooks
+devenv shell           # rust toolchain from rust-toolchain.toml, cue, cargo-deny, treefmt, git hooks
                        # (or direnv: `use devenv`, see .envrc; or `devenv hook`)
 treefmt                # format everything: rustfmt, nixfmt, taplo, cue fmt (same config as the git hook)
 cargo test             # unit and HTTP tests; none needs a cluster or a database
@@ -86,8 +96,8 @@ devenv shell -- cue vet ./deploy        # schema check; `cue export ./deploy -e 
 
 `cargo deny check` includes advisories and needs the network. The Containerfile build stage
 (`FROM rust:<version>-slim-bookworm`) must name the Rust version of `rust-toolchain.toml`; Renovate
-bumps both in one PR and `devenv test` checks it. `devenv.lock` pins the dev tools; Renovate has no
-devenv manager, so refresh it with `devenv update` (a scheduled workflow is planned).
+bumps both in one PR and `devenv test` checks it. `devenv.lock` pins the dev tools; `update.yaml` refreshes it every
+week with a PR (Renovate has no devenv manager).
 
 Render a manifest set locally: write `deploy/context_gen.cue` (git-ignored)
 
@@ -102,6 +112,11 @@ and `cue export ./deploy -e manifestsYAML --out text`. `cue` resolves platform-k
 or `docker login ghcr.io` if the package is not public).
 
 ## Delivery
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/app-change-dark.png">
+  <img alt="Pull request: CI and an optional preview. Release: release-please, tag, signed image and manifests, PR to gitops staging.json that auto-merges. Promote: from the tag, PR to gitops prod.json that the team approves. Cluster: gitops publishes, Flux applies, Argo CD syncs as the team." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/app-change-light.png">
+</picture>
 
 - **Pull request**: `ci.yaml` runs `rust-ci` (`devenv test`, `cue vet`). With the label `preview` (branches
   of this repository only), `preview.yaml` runs `app-preview`: image `pr-<n>-<sha7>` and manifests
