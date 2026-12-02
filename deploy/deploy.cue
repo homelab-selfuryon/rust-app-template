@@ -14,6 +14,8 @@ app.#App & {
 	size: "small"
 	// An HTTPRoute on the environment's Gateway.
 	public: true
+	// /metrics on METRICS_PORT, scraped by VictoriaMetrics (src/metrics.rs).
+	metrics: true
 	// Non-secret configuration only; secrets are files (secrets: [...]).
 	env: LOG_LEVEL: "info"
 
@@ -24,5 +26,4 @@ app.#App & {
 	//   network: calls: [{app: "other"}]         apps this one calls (token, audience "other")
 	//   network: kubeAPI: true                       needed to verify tokens of callers
 	//   network: egressFQDN: [{host: "api.example.org"}]
-	//   metrics: true                                /metrics on METRICS_PORT, scraped by VictoriaMetrics
 }
