@@ -1,6 +1,6 @@
 //! Non-secret configuration, from environment variables. The platform sets
-//! `PORT`, `APP_ENV`, `APP_VERSION` and, for apps with callers,
-//! `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`; anything else comes from
+//! `PORT`, `APP_ENV`, `APP_VERSION`, `METRICS_PORT` (with `metrics: true`) and, for apps
+//! with callers, `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`; anything else comes from
 //! `env:` in `deploy/deploy.cue`.
 
 use std::{path::PathBuf, time::Duration};
@@ -17,6 +17,8 @@ pub const DEFAULT_KUBE_CA_FILE: &str = "/var/run/secrets/kube-api/ca.crt";
 #[derive(Debug, Clone)]
 pub struct Config {
     pub port: u16,
+    /// Port of the `/metrics` listener; `None` without `metrics: true`.
+    pub metrics_port: Option<u16>,
     pub app_env: String,
     pub app_version: String,
     /// How long to keep serving after SIGTERM with `/readyz` failing, so that
@@ -96,8 +98,14 @@ impl Config {
             }
         };
 
+        let metrics_port = match get("METRICS_PORT") {
+            Some(v) => Some(v.parse().with_context(|| format!("METRICS_PORT={v:?}"))?),
+            None => None,
+        };
+
         Ok(Self {
             port,
+            metrics_port,
             app_env: get("APP_ENV").unwrap_or_else(|| "local".to_owned()),
             app_version: get("APP_VERSION").unwrap_or_else(|| "dev".to_owned()),
             shutdown_delay: secs("SHUTDOWN_DELAY_SECS", 2)?,
@@ -127,12 +135,20 @@ mod tests {
         assert_eq!(c.port, 8080);
         assert_eq!(c.app_env, "local");
         assert!(c.auth.is_none());
+        assert!(c.metrics_port.is_none());
         Ok(())
     }
 
     #[test]
     fn bad_port() {
         assert!(cfg(&[("PORT", "http")]).is_err());
+    }
+
+    #[test]
+    fn metrics_port() -> Result<()> {
+        assert_eq!(cfg(&[("METRICS_PORT", "9090")])?.metrics_port, Some(9090));
+        assert!(cfg(&[("METRICS_PORT", "metrics")]).is_err());
+        Ok(())
     }
 
     #[test]

@@ -31,14 +31,20 @@ After "Use this template" the Cargo files and the code are yours; there is no te
   app's name as audience, the cluster's issuer, a valid `exp`, and its `sub`
   (`system:serviceaccount:<namespace>:<name>`) must be on the allowlist. Add `Caller` to a handler to
   protect a route; `/v1/whoami` shows it. Nothing configured means every protected route is closed.
+- **Metrics** (`src/metrics.rs`): with `metrics: true` in `deploy.cue` the platform sets
+  `METRICS_PORT` and the app serves Prometheus `/metrics` there, on a listener of its own that only
+  VictoriaMetrics reaches (never the app port, so never the Service or the Gateway). Every route
+  counts `http_requests_total` and `http_request_duration_seconds` by method, route template and
+  status; `app_info` carries the version. Record your own with the `metrics` macros.
 - `devenv.yaml` + `devenv.nix` (no Nix flakes), `Containerfile` (multi-stage, distroless runtime, base
   images pinned by digest), `deploy/deploy.cue`, `rust-toolchain.toml`, `deny.toml` (cargo-deny),
   release-please config, CODEOWNERS, `.github/renovate.json`.
 
 Environment variables:
 
-- set by the platform (see platform-kit's README): `PORT`, `APP_ENV`, `APP_VERSION`; with a
-  non-empty `network.allowFrom` also `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`;
+- set by the platform (see platform-kit's README): `PORT`, `APP_ENV`, `APP_VERSION`; with
+  `metrics: true` also `METRICS_PORT`; with a non-empty `network.allowFrom` also `AUTH_AUDIENCE` and
+  `AUTH_ALLOWED_SUBJECTS`;
 - your own: `LOG_LEVEL` (or `RUST_LOG`), `SHUTDOWN_DELAY_SECS`, `REQUEST_TIMEOUT_SECS`.
 
 Auth needs `network.kubeAPI: true`, which mounts `/var/run/secrets/kube-api/{token,ca.crt}`;
