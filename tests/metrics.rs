@@ -1,0 +1,45 @@
+//! `/metrics`: the request metrics of the app's routes, rendered on the metrics router.
+//! A test binary of its own: the recorder is global to the process.
+
+use std::collections::HashMap;
+
+use anyhow::Result;
+use axum::{
+    body::Body,
+    http::{Request, StatusCode},
+};
+use http_body_util::BodyExt;
+use rust_app_template::{AppState, config::Config, metrics, routes};
+use tower::ServiceExt;
+
+#[tokio::test]
+async fn requests_are_counted_by_route_template() -> Result<()> {
+    let handle = metrics::install()?;
+    let map: HashMap<String, String> = HashMap::new();
+    let config = Config::from_lookup(|k| map.get(k).cloned())?;
+    let app = routes::router(AppState::new(config, None));
+
+    for uri in ["/healthz", "/healthz", "/v1/hello", "/no-such-route"] {
+        app.clone()
+            .oneshot(Request::builder().uri(uri).body(Body::empty())?)
+            .await?;
+    }
+
+    let res = metrics::router(handle)
+        .oneshot(Request::builder().uri("/metrics").body(Body::empty())?)
+        .await?;
+    assert_eq!(res.status(), StatusCode::OK);
+    let body = String::from_utf8(res.into_body().collect().await?.to_bytes().to_vec())?;
+    assert!(
+        body.contains(r#"http_requests_total{method="GET",route="/healthz",status="200"} 2"#),
+        "{body}"
+    );
+    assert!(body.contains(r#"route="/v1/hello""#), "{body}");
+    assert!(
+        body.contains("http_request_duration_seconds_bucket"),
+        "{body}"
+    );
+    // Unmatched paths are not counted: no unbounded label values.
+    assert!(!body.contains("no-such-route"), "{body}");
+    Ok(())
+}

@@ -24,4 +24,5 @@ app.#App & {
 	//   network: calls: [{app: "other"}]         apps this one calls (token, audience "other")
 	//   network: kubeAPI: true                       needed to verify tokens of callers
 	//   network: egressFQDN: [{host: "api.example.org"}]
+	//   metrics: true                                /metrics on METRICS_PORT, scraped by VictoriaMetrics
 }

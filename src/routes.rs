@@ -1,10 +1,10 @@
 use std::sync::atomic::Ordering;
 
-use axum::{Json, Router, extract::State, http::StatusCode, routing::get};
+use axum::{Json, Router, extract::State, http::StatusCode, middleware, routing::get};
 use serde_json::{Value, json};
 use tower_http::{timeout::TimeoutLayer, trace::TraceLayer};
 
-use crate::{AppState, auth::Caller};
+use crate::{AppState, auth::Caller, metrics};
 
 /// All routes. `/healthz` and `/readyz` are for the kubelet; replace
 /// `/v1/hello` and `/v1/whoami` with the app's own.
@@ -15,6 +15,7 @@ pub fn router(state: AppState) -> Router {
         .route("/readyz", get(readyz))
         .route("/v1/hello", get(hello))
         .route("/v1/whoami", get(whoami))
+        .route_layer(middleware::from_fn(metrics::track))
         .layer(TraceLayer::new_for_http())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
