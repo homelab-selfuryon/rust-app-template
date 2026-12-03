@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.1.1...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* enable metrics and add the render-diff job ([#39](https://github.com/homelab-selfuryon/rust-app-template/issues/39)) ([fbe9fdb](https://github.com/homelab-selfuryon/rust-app-template/commit/fbe9fdbfdd03a2f400ef3e152309ce293810d0a4))
+* serve Prometheus metrics on METRICS_PORT ([#36](https://github.com/homelab-selfuryon/rust-app-template/issues/36)) ([e0c1643](https://github.com/homelab-selfuryon/rust-app-template/commit/e0c164344830d0ee1706c1a16e133a2a24c2acec))
+
 ## [0.1.1](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.1.0...v0.1.1) (2026-11-16)
 
 
