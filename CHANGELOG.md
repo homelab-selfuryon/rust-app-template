@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.1...v0.2.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** build on trixie, run on distroless cc-debian13 ([#43](https://github.com/homelab-selfuryon/rust-app-template/issues/43)) ([0ecd54d](https://github.com/homelab-selfuryon/rust-app-template/commit/0ecd54ded13c3f06f85afb131670d8b71fe1be5e))
+
 ## [0.2.1](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.0...v0.2.1) (2026-12-03)
 
 
