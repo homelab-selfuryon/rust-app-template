@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** allow re-running a release from its tag ([#40](https://github.com/homelab-selfuryon/rust-app-template/issues/40)) ([de4a32a](https://github.com/homelab-selfuryon/rust-app-template/commit/de4a32ad97e8dd727680ab439116ef00537434d3))
+* **deps:** update dependency homelab-selfuryon/platform-kit to v0.3.0 ([#41](https://github.com/homelab-selfuryon/rust-app-template/issues/41)) ([a11d79d](https://github.com/homelab-selfuryon/rust-app-template/commit/a11d79d65971b8c2c64ce5d391d2cc9920e96276))
+
 ## [0.2.0](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.1.1...v0.2.0) (2026-12-02)
 
 
