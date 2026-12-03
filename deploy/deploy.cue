@@ -14,6 +14,8 @@ app.#App & {
 	size: "small"
 	// An HTTPRoute on the environment's Gateway.
 	public: true
+	// /metrics on METRICS_PORT, scraped by VictoriaMetrics (src/metrics.rs).
+	metrics: true
 	// Non-secret configuration only; secrets are files (secrets: [...]).
 	env: LOG_LEVEL: "info"
 

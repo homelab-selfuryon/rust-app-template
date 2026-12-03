@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.1](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** allow re-running a release from its tag ([#40](https://github.com/homelab-selfuryon/rust-app-template/issues/40)) ([de4a32a](https://github.com/homelab-selfuryon/rust-app-template/commit/de4a32ad97e8dd727680ab439116ef00537434d3))
+* **deps:** update dependency homelab-selfuryon/platform-kit to v0.3.0 ([#41](https://github.com/homelab-selfuryon/rust-app-template/issues/41)) ([a11d79d](https://github.com/homelab-selfuryon/rust-app-template/commit/a11d79d65971b8c2c64ce5d391d2cc9920e96276))
+
+## [0.2.0](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.1.1...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* enable metrics and add the render-diff job ([#39](https://github.com/homelab-selfuryon/rust-app-template/issues/39)) ([fbe9fdb](https://github.com/homelab-selfuryon/rust-app-template/commit/fbe9fdbfdd03a2f400ef3e152309ce293810d0a4))
+* serve Prometheus metrics on METRICS_PORT ([#36](https://github.com/homelab-selfuryon/rust-app-template/issues/36)) ([e0c1643](https://github.com/homelab-selfuryon/rust-app-template/commit/e0c164344830d0ee1706c1a16e133a2a24c2acec))
+
 ## [0.1.1](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.1.0...v0.1.1) (2026-11-16)
 
 
