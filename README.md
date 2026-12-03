@@ -107,7 +107,7 @@ devenv shell -- cue vet ./deploy        # schema check; `cue export ./deploy -e 
 ```
 
 - `cargo deny check` includes advisories and needs the network.
-- The Containerfile build stage (`FROM rust:<version>-slim-bookworm`) must name the Rust version of
+- The Containerfile build stage (`FROM rust:<version>-slim-trixie`) must name the Rust version of
   `rust-toolchain.toml`: Renovate bumps both in one PR, and `devenv test` checks it.
 - `devenv.lock` pins the dev tools; `update.yaml` refreshes it every week with a PR (Renovate has
   no devenv manager).
