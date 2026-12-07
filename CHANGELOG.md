@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.3...v0.2.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** require serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) ([#51](https://github.com/homelab-selfuryon/rust-app-template/issues/51)) ([35eaa16](https://github.com/homelab-selfuryon/rust-app-template/commit/35eaa169243e4ac5db18ec03e42f317488d7f0ed))
+
 ## [0.2.3](https://github.com/homelab-selfuryon/rust-app-template/compare/v0.2.2...v0.2.3) (2026-12-03)
 
 
